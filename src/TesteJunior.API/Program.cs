@@ -3,6 +3,7 @@ using TesteJunior.API.Middleware;
 using TesteJunior.Application.Configuration;
 using TesteJunior.Infrastructure;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplication();
@@ -18,6 +19,7 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -27,5 +29,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapClienteEndpoints();
+
+app.MapPedidoEndpoints();
 
 app.Run();
