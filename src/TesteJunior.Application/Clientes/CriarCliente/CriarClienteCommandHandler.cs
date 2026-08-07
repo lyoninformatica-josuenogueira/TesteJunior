@@ -22,7 +22,7 @@ public class CriarClienteCommandHandler : ICommandHandler<CriarClienteCommand, G
             Cpf = request.Cpf
         };
 
-        await _clienteRepository.AdicionarAsync(cliente);
+        await _clienteRepository.AdicionarAsync(cliente, cancellationToken);
 
         return cliente.Id;
     }
